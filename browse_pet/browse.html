@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Pets — PawPal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="browse.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../pawpal-landing/index.html" class="brand"><span class="mark">🐾</span>PawPal</a>
+    <div class="nav-links">
+      <a href="#" class="active">Browse Pets</a>
+      <a href="../pawpal-landing/index.html#how">How it Works</a>
+      <a href="../pawpal_landing/index.html#stories">Success Stories</a>
+      <a href="../pawpal_landing/index.html" class="btn btn-primary" style="padding:10px 22px;">Home</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header">
+  <div class="wrap">
+    <span class="eyebrow">🐶 32 pets available now</span>
+    <h1>Find Your Perfect Match</h1>
+    <p>Browse our available pets and find your new best friend. Each one is ready for a loving home.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="filter-bar" onsubmit="return false;">
+    <div class="filter-grid">
+      <div class="filter-field">
+        <label for="petType">Pet Type</label>
+        <select id="petType">
+          <option>All Pets</option>
+          <option>Dogs</option>
+          <option>Cats</option>
+          <option>Rabbits</option>
+          <option>Others</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="age">Age</label>
+        <select id="age">
+          <option>All Ages</option>
+          <option>Baby</option>
+          <option>Young</option>
+          <option>Adult</option>
+          <option>Senior</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="gender">Gender</label>
+        <select id="gender">
+          <option>All</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="location">Location</label>
+        <select id="location">
+          <option>All Locations</option>
+          <option>Downtown Shelter</option>
+          <option>Westside Shelter</option>
+          <option>Northgate Shelter</option>
+          <option>Eastville Shelter</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-actions">
+      <button type="button" class="btn btn-primary" id="searchBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Search
+      </button>
+    </div>
+  </form>
+
+  <div class="results-meta">
+    <p>Showing <strong id="shownCount">6</strong> of <strong>32</strong> pets</p>
+  </div>
+
+  <section class="pets-grid">
+    <article class="pet-card" data-type="Dogs" data-age="Baby" data-gender="Male" data-location="Downtown Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Biskuit, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Playful</span>
+        <button class="fav-btn" aria-label="Simpan Biskuit ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Biskuit</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>3 months</span>
+          <span>Male</span>
+          <span class="location">Downtown</span>
+        </div>
+        <a href="pet_details/details.html?pet=biskuit" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+
+    <article class="pet-card" data-type="Dogs" data-age="Young" data-gender="Female" data-location="Westside Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Hazel, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Gentle</span>
+        <button class="fav-btn" aria-label="Simpan Hazel ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Hazel</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>4 months</span>
+          <span>Female</span>
+          <span class="location">Westside</span>
+        </div>
+        <a href="pet-detail.html?pet=hazel" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+
+    <article class="pet-card" data-type="Dogs" data-age="Baby" data-gender="Male" data-location="Northgate Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Kopi, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Curious</span>
+        <button class="fav-btn" aria-label="Simpan Kopi ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Kopi</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>3 months</span>
+          <span>Male</span>
+          <span class="location">Northgate</span>
+        </div>
+        <a href="pet-detail.html?pet=kopi" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+
+    <article class="pet-card" data-type="Dogs" data-age="Young" data-gender="Female" data-location="Eastville Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Nala, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Affectionate</span>
+        <button class="fav-btn" aria-label="Simpan Nala ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Nala</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>5 months</span>
+          <span>Female</span>
+          <span class="location">Eastville</span>
+        </div>
+        <a href="pet-detail.html?pet=nala" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+
+    <article class="pet-card" data-type="Dogs" data-age="Baby" data-gender="Male" data-location="Downtown Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Rocky, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Energetic</span>
+        <button class="fav-btn" aria-label="Simpan Rocky ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Rocky</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>2 months</span>
+          <span>Male</span>
+          <span class="location">Downtown</span>
+        </div>
+        <a href="pet-detail.html?pet=rocky" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+
+    <article class="pet-card" data-type="Dogs" data-age="Young" data-gender="Female" data-location="Westside Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Daisy, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Calm</span>
+        <button class="fav-btn" aria-label="Simpan Daisy ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Daisy</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>6 months</span>
+          <span>Female</span>
+          <span class="location">Westside</span>
+        </div>
+        <a href="pet-detail.html?pet=daisy" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+
+    <article class="pet-card hidden-pet" data-type="Dogs" data-age="Young" data-gender="Male" data-location="Northgate Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Milo, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Cheerful</span>
+        <button class="fav-btn" aria-label="Simpan Milo ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Milo</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>4 months</span>
+          <span>Male</span>
+          <span class="location">Northgate</span>
+        </div>
+        <a href="pet-detail.html?pet=milo" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+
+    <article class="pet-card hidden-pet" data-type="Dogs" data-age="Young" data-gender="Male" data-location="Eastville Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Cooper, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Loyal</span>
+        <button class="fav-btn" aria-label="Simpan Cooper ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Cooper</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>7 months</span>
+          <span>Male</span>
+          <span class="location">Eastville</span>
+        </div>
+        <a href="pet-detail.html?pet=cooper" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+
+    <article class="pet-card hidden-pet" data-type="Dogs" data-age="Baby" data-gender="Female" data-location="Downtown Shelter">
+      <div class="pet-photo">
+        <img src="images/puppies.jpg" alt="Foto Ginger, anak anjing golden retriever">
+        <span class="pet-tag">🐾 Sweet</span>
+        <button class="fav-btn" aria-label="Simpan Ginger ke favorit" onclick="this.classList.toggle('active')">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+        </button>
+      </div>
+      <div class="pet-info">
+        <h3>Ginger</h3>
+        <p class="breed">Golden Retriever</p>
+        <div class="pet-meta">
+          <span>3 months</span>
+          <span>Female</span>
+          <span class="location">Downtown</span>
+        </div>
+        <a href="pet-detail.html?pet=ginger" class="btn btn-primary">View Details</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="load-more">
+    <button class="btn btn-outline" id="loadMoreBtn">Load More Pets</button>
+  </div>
+</main>
+
+<script>
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  const searchBtn = document.getElementById('searchBtn');
+  const shownCount = document.getElementById('shownCount');
+  const petCards = document.querySelectorAll('.pet-card');
+
+  loadMoreBtn.addEventListener('click', () => {
+    const hiddenPets = document.querySelectorAll('.pet-card.hidden-pet');
+    hiddenPets.forEach(card => card.classList.remove('hidden-pet'));
+
+    shownCount.textContent = document.querySelectorAll('.pet-card:not(.filtered-out)').length;
+
+    loadMoreBtn.style.display = 'none';
+  });
+
+  searchBtn.addEventListener('click', () => {
+    const type = document.getElementById('petType').value;
+    const age = document.getElementById('age').value;
+    const gender = document.getElementById('gender').value;
+    const location = document.getElementById('location').value;
+
+    let visibleCount = 0;
+
+    petCards.forEach(card => {
+      const matchType = type === 'All Pets' || card.dataset.type === type;
+      const matchAge = age === 'All Ages' || card.dataset.age === age;
+      const matchGender = gender === 'All' || card.dataset.gender === gender;
+      const matchLocation = location === 'All Locations' || card.dataset.location === location;
+
+      const isMatch = matchType && matchAge && matchGender && matchLocation;
+
+      card.classList.remove('hidden-pet');
+      card.classList.toggle('filtered-out', !isMatch);
+
+      if (isMatch) visibleCount++;
+    });
+
+    shownCount.textContent = visibleCount;
+    loadMoreBtn.style.display = 'none';
+  });
+</script>
+
+<footer>
+  <div class="wrap">
+    <div class="paws">🐾 🐾 🐾</div>
+    <p>© 2026 PawPal. A dummy project made for portfolio purposes.</p>
+  </div>
+</footer>
+
+</body>
+</html>

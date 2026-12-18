@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Detail — PawPal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="details.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="../../landing/index.html" class="brand"><span class="mark">🐾</span>PawPal</a>
+    <div class="nav-links">
+      <a href="../browse-pets/index.html">Browse Pets</a>
+      <a href="../pawpal-landing/index.html#how">How it Works</a>
+      <a href="../pawpal-landing/index.html#stories">Success Stories</a>
+      <a href="../pawpal_landing/index.html" class="btn btn-primary" style="padding:10px 22px;">Home</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <a href="../browse.html" class="back-link">← Back to Browse Pets</a>
+</div>
+
+<main class="wrap" id="petContent" style="display:none;">
+  <section class="pet-hero">
+    <div class="pet-photo-wrap">
+      <div class="photo">
+        <img id="petPhoto" src="images/puppies.jpg" alt="">
+      </div>
+      <button class="fav-btn" id="favBtn" aria-label="Simpan ke favorit" onclick="this.classList.toggle('active')">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.35-9.3-8.1C1 10.1 1.6 6.6 4.6 5.1c2.2-1.1 4.7-.3 6 1.5l1.4 1.9 1.4-1.9c1.3-1.8 3.8-2.6 6-1.5 3 1.5 3.6 5 1.9 7.8C18.7 16.65 12 21 12 21z"/></svg>
+      </button>
+    </div>
+
+    <div class="pet-main">
+      <span class="eyebrow" id="petTag">🐾 Playful</span>
+      <h1 id="petName">Biskuit</h1>
+      <p class="breed-line" id="petBreedLine">Golden Retriever · 3 months · Male</p>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="icon">🎂</div>
+          <div class="label">Age</div>
+          <div class="value" id="statAge">3 months</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">⚧</div>
+          <div class="label">Gender</div>
+          <div class="value" id="statGender">Male</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">📍</div>
+          <div class="label">Location</div>
+          <div class="value" id="statLocation">Downtown</div>
+        </div>
+      </div>
+
+      <div class="pet-ctas">
+        <a href="#" class="btn btn-primary">Start Adoption Application</a>
+        <a href="#" class="btn btn-ghost">Contact Shelter</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-grid">
+    <div class="detail-col">
+      <div class="info-card">
+        <h2><span class="dot"></span>Temperament</h2>
+        <div class="tags" id="temperamentTags"></div>
+      </div>
+      <div class="info-card">
+        <h2><span class="dot"></span>Background</h2>
+        <p id="backgroundText"></p>
+      </div>
+    </div>
+    <div class="detail-col">
+      <div class="info-card">
+        <h2><span class="dot"></span>Health</h2>
+        <span class="health-badge" id="healthBadge">✔ Fully vaccinated</span>
+        <p id="healthText"></p>
+      </div>
+      <div class="info-card" id="specialNeedsCard">
+        <h2><span class="dot"></span>Special Needs</h2>
+        <p id="specialNeedsText"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap not-found" id="notFound" style="display:none;">
+  <h1>🐾 Pet not found</h1>
+  <p>Sepertinya pet yang kamu cari sudah diadopsi atau linknya salah.</p>
+  <a href="../browse-pets/index.html" class="btn btn-primary">Back to Browse Pets</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="paws">🐾 🐾 🐾</div>
+    <p>© 2026 PawPal. A dummy project made for portfolio purposes.</p>
+  </div>
+</footer>
+
+<script>
+  const pets = {
+  snow: {
+    id: 1,
+    name: "Snow",
+    tag: "🐾 Gentle",
+    breed: "Sugar Glider (Leucistic)",
+    age: "4 months",
+    gender: "Female",
+    location: "Downtown",
+    vaccinated: false,
+    health: "Snow has undergone a full exotic pet health assessment. Healthy, clear eyes, and active pouch behavior.",
+    temperament: ["Gentle", "Calm", "Pocket-friendly"],
+    background: "Snow was surrendered by a hobby breeder who could no longer manage their colony. She has been socialized daily and loves sleeping in shirt pockets.",
+    specialNeeds: "Requires a diet rich in fruits, protein, and calcium, plus a bonding pouch."
+  },
+  pipin: {
+    id: 2,
+    name: "Pipin",
+    tag: "🐾 Curious",
+    breed: "Sugar Glider (Classic)",
+    age: "6 months",
+    gender: "Male",
+    location: "Westside",
+    vaccinated: false,
+    health: "In great physical condition with excellent fur quality and energetic movement.",
+    temperament: ["Curious", "Lively", "Playful"],
+    background: "Pipin was rescued from an improper habitat. Since joining foster care, he has gained confidence and now eagerly glides toward human caregivers.",
+    specialNeeds: "Needs plenty of climbing ropes and evening playtime outside his cage."
+  },
+  pearl: {
+    id: 3,
+    name: "Pearl",
+    tag: "🐾 Calm",
+    breed: "White Ball Python",
+    age: "1 year",
+    gender: "Female",
+    location: "Northgate",
+    vaccinated: false,
+    health: "Healthy shedding cycle, good body weight, and feeds consistently on frozen-thawed rodents.",
+    temperament: ["Calm", "Docile", "Beginner-friendly"],
+    background: "Pearl was given to the shelter by an owner moving to a non-reptile-friendly apartment. She is extremely docile and well-accustomed to handling.",
+    specialNeeds: "Requires a temperature-regulated enclosure with proper humidity levels."
+  },
+  lily: {
+    id: 4,
+    name: "Lily",
+    tag: "🐾 Affectionate",
+    breed: "White Ball Python",
+    age: "1.5 years",
+    gender: "Female",
+    location: "Eastville",
+    vaccinated: false,
+    health: "Checked by an exotic vet, clean respiratory tract, and a steady feeding habit.",
+    temperament: ["Affectionate", "Gentle", "Slow-moving"],
+    background: "Lily was surrendered due to her previous owner traveling frequently. She enjoys wrapping gently around warm hands during lap time.",
+    specialNeeds: "Needs a secure enclosure with at least two hiding caves."
+  },
+  spotty: {
+    id: 5,
+    name: "Spotty",
+    tag: "🐾 Chill",
+    breed: "Leopard Gecko (Wild)",
+    age: "8 months",
+    gender: "Male",
+    location: "Downtown",
+    vaccinated: false,
+    health: "Healthy plump tail, active appetite for live mealworms and crickets.",
+    temperament: ["Chill", "Easygoing", "Independent"],
+    background: "Spotty was brought in by a local reptile lover who rescued a large group. He is low-stress and handles gentle interaction well.",
+    specialNeeds: "Requires a terrarium with a warm hide and moist hide for shedding."
+  },
+  mochi_gecko: {
+    id: 6,
+    name: "Mochi",
+    tag: "🐾 Playful",
+    breed: "Leopard Gecko (Yellow)",
+    age: "5 months",
+    gender: "Female",
+    location: "Westside",
+    vaccinated: false,
+    health: "Vibrant color, excellent muscle tone, and clear toes with no shedding issues.",
+    temperament: ["Playful", "Curious", "Expressive"],
+    background: "Mochi was bred in a home setup where she received daily attention, making her friendly and confident when exploring.",
+    specialNeeds: "Requires calcium supplementation dusted on her food."
+  },
+  mango: {
+    id: 7,
+    name: "Mango",
+    tag: "🐾 Cheerful",
+    breed: "Leopard Gecko (Tangerine)",
+    age: "6 months",
+    gender: "Male",
+    location: "Eastville",
+    vaccinated: false,
+    health: "Great overall condition, very responsive to feeding cues, and full of energy.",
+    temperament: ["Cheerful", "Food-motivated", "Interactive"],
+    background: "Mango was surrendered alongside Mochi. He quickly became a favorite among volunteers due to his cute tongue bleps during mealtime.",
+    specialNeeds: "Requires a low-humidity, desert-style enclosure with warm spots."
+  },
+  choco: {
+    id: 8,
+    name: "Choco",
+    tag: "🐾 Sweet",
+    breed: "Holland Lop Rabbit",
+    age: "3 months",
+    gender: "Female",
+    location: "Northgate",
+    vaccinated: true,
+    health: "Vaccinated against RHDV, clear eyes, clean ears, and healthy dental checkup.",
+    temperament: ["Sweet", "Gentle", "Lap-lovin'"],
+    background: "Choco was born in a foster home after her mother was rescued from neglect. She loves forehead scratches and munching on fresh hay.",
+    specialNeeds: "None — Unlimited Timothy hay and regular brushing for her thick fur."
+  },
+  butter: {
+    id: 9,
+    name: "Butter",
+    tag: "🐾 Energetic",
+    breed: "Dwarf Rabbit",
+    age: "2 months",
+    gender: "Male",
+    location: "Downtown",
+    vaccinated: true,
+    health: "Healthy growth rate, fully vaccinated, and very active digestion.",
+    temperament: ["Energetic", "Bouncy", "Affectionate"],
+    background: "Butter was part of an accidental litter and brought to PawPal early on. He is famous for doing happy 'binkies' around his playpen.",
+    specialNeeds: "None — Needs rabbit-proofed indoor space for daily exercise."
+  },
+  peanut_ferret: {
+    id: 10,
+    name: "Peanut",
+    tag: "🐾 Mischievous",
+    breed: "Ferret",
+    age: "7 months",
+    gender: "Male",
+    location: "Westside",
+    vaccinated: true,
+    health: "Rabies and distemper vaccinated, dewormed, and full of youthful vigor.",
+    temperament: ["Mischievous", "Playful", "Silly"],
+    background: "Peanut was surrendered when his owner realized how much energy ferrets have. He loves playing hide-and-seek and standing on his hind legs.",
+    specialNeeds: "High-protein carnivorous diet and a ferret-proofed playing area."
+  },
+  sunny: {
+    id: 11,
+    name: "Sunny",
+    tag: "🐾 Loyal",
+    breed: "Golden Retriever",
+    age: "5 years",
+    gender: "Male",
+    location: "Northgate",
+    vaccinated: true,
+    health: "Fully vaccinated, neutered, and heartworm negative. Slight joint maintenance recommended as he ages.",
+    temperament: ["Loyal", "Gentle", "Therapeutic"],
+    background: "Sunny spent 3 years as a certified therapy dog bringing comfort to hospital patients before his handler retired. He is eager to shower a family with love.",
+    specialNeeds: "Mild joint supplements in his daily routine."
+  },
+  luna: {
+    id: 12,
+    name: "Luna",
+    tag: "🐾 Wise",
+    breed: "Golden Retriever",
+    age: "7 years",
+    gender: "Female",
+    location: "Westside",
+    vaccinated: true,
+    health: "Spayed, fully vaccinated, and in golden senior health with dental cleaning completed.",
+    temperament: ["Wise", "Calm", "Well-mannered"],
+    background: "Luna proudly served as a guide dog for visually impaired owners for years. Now officially retired, she is seeking a peaceful home to enjoy her golden years.",
+    specialNeeds: "Quiet living space without heavy stair climbing."
+  },
+  clover: {
+    id: 13,
+    name: "Clover",
+    tag: "🐾 Sweet",
+    breed: "Netherland Dwarf Rabbit",
+    age: "2 years",
+    gender: "Male",
+    location: "Eastville",
+    vaccinated: true,
+    health: "Neutered, vaccinated, with healthy teeth and digestive balance.",
+    temperament: ["Sweet", "Patient", "Kid-friendly"],
+    background: "Clover was the star of interactive children's nature classes. He is exceptionally patient, calm, and enjoys relaxing among flowers.",
+    specialNeeds: "None — Clover is very easygoing and litter-trained."
+  },
+  rex: {
+    id: 14,
+    name: "Rex",
+    tag: "🐾 Brave",
+    breed: "German Shepherd",
+    age: "6 years",
+    gender: "Male",
+    location: "Downtown",
+    vaccinated: true,
+    health: "Fully vaccinated, neutered, and in top athletic condition.",
+    temperament: ["Brave", "Disciplined", "Protective"],
+    background: "Rex is a retired K9 detection dog who finished his service honorably. He is highly trained, obedient, and fiercely loyal to his human companion.",
+    specialNeeds: "Best suited for an experienced owner who can provide structured activities."
+  },
+  baloo: {
+    id: 15,
+    name: "Baloo",
+    tag: "🐾 Playful",
+    breed: "St. Bernard Puppy",
+    age: "4 months",
+    gender: "Male",
+    location: "Northgate",
+    vaccinated: true,
+    health: "Has received initial puppy vaccine series, microchipped, and growing rapidly.",
+    temperament: ["Playful", "Goofy", "Affectionate"],
+    background: "Baloo comes from alpine search-and-rescue bloodlines. While he is still learning his massive puppy paws, he is a gentle soul with a big heart.",
+    specialNeeds: "Requires giant-breed puppy food and a spacious backyard."
+  },
+  scout: {
+    id: 16,
+    name: "Scout",
+    tag: "🐾 Cheerful",
+    breed: "Bernese Mountain Dog Puppy",
+    age: "3 months",
+    gender: "Male",
+    location: "Westside",
+    vaccinated: true,
+    health: "Up to date on puppy shots, dewormed, and vet-certified healthy.",
+    temperament: ["Cheerful", "Sensitive", "Eager-to-please"],
+    background: "Scout started early training as a senior assistance dog due to his gentle temperament. He loves giving high-fives and learning new commands.",
+    specialNeeds: "Continuation of basic obedience and socialization training."
+  },
+  spike: {
+    id: 17,
+    name: "Spike",
+    tag: "🐾 Chill",
+    breed: "African Pygmy Hedgehog",
+    age: "1.5 years",
+    gender: "Male",
+    location: "Eastville",
+    vaccinated: false,
+    health: "Clean quill condition, healthy skin, and good weight.",
+    temperament: ["Chill", "Exploratory", "Quiet"],
+    background: "Spike was featured in educational exhibits to teach people about exotic wildlife. He is accustomed to being held and rarely rolls into a ball.",
+    specialNeeds: "Requires a temperature-controlled room (72°F–80°F) and a silent running wheel."
+  },
+  rusty: {
+    id: 18,
+    name: "Rusty",
+    tag: "🐾 Energetic",
+    breed: "Siberian Husky Puppy",
+    age: "5 months",
+    gender: "Male",
+    location: "Downtown",
+    vaccinated: true,
+    health: "Fully vaccinated for his age, energetic cardiac health, microchipped.",
+    temperament: ["Energetic", "Vocal", "Athletic"],
+    background: "Rusty was initially trained in a junior sledding program before transitioning to adoption. He has striking blue eyes and endless stamina.",
+    specialNeeds: "Requires an active family, high fencing, and daily high-cardio exercise."
+  },
+  duchess: {
+    id: 19,
+    name: "Duchess",
+    tag: "🐾 Calm",
+    breed: "British Shorthair",
+    age: "4 years",
+    gender: "Female",
+    location: "Northgate",
+    vaccinated: true,
+    health: "Spayed, vaccinated, FIV/FeLV negative, and teeth recently polished.",
+    temperament: ["Calm", "Soothing", "Loving"],
+    background: "Duchess spent 2 years visiting nursing homes as a therapy cat. Her peaceful purr and unflappable personality bring instant comfort.",
+    specialNeeds: "None — Duchess is a low-maintenance, perfect companion."
+  },
+  teddy: {
+    id: 20,
+    name: "Teddy",
+    tag: "🐾 Curious",
+    breed: "Pembroke Welsh Corgi Puppy",
+    age: "4 months",
+    gender: "Male",
+    location: "Westside",
+    vaccinated: true,
+    health: "Vaccinated, dewormed, healthy spine check, and full of puppy energy.",
+    temperament: ["Curious", "Smart", "Alert"],
+    background: "Teddy came from a working farm background with strong herding instincts. He is famous for tilting his head whenever someone speaks to him.",
+    specialNeeds: "Needs mental stimulation puzzle toys to keep his sharp mind busy."
+  },
+  mimi: {
+    id: 21,
+    name: "Mimi",
+    tag: "🐾 Vocal",
+    breed: "Domestic Shorthair (Calico Tabby)",
+    age: "2 months",
+    gender: "Female",
+    location: "Downtown",
+    vaccinated: true,
+    health: "First round of kitten vaccines completed, flea-treated, and healthy weight gain.",
+    temperament: ["Vocal", "Feisty", "Affectionate"],
+    background: "Mimi was found crying alone under a busy shopping center alleyway. Despite her rough start, she is a resilient little chatterbox who loves human warmth.",
+    specialNeeds: "Needs a second kitten vaccine booster in a few weeks."
+  },
+  mochi_cat: {
+    id: 22,
+    name: "Mochi",
+    tag: "🐾 Playful",
+    breed: "British Shorthair Mix",
+    age: "4 months",
+    gender: "Male",
+    location: "Northgate",
+    vaccinated: true,
+    health: "Vaccinated, FIV/FeLV negative, dewormed, and neutered.",
+    temperament: ["Playful", "Cuddly", "Social"],
+    background: "Mochi was surrendered when his former family moved overseas on short notice. He carries his plush fish toy everywhere and loves lap naps.",
+    specialNeeds: "None — Mochi is ready to settle into any loving home."
+  },
+  kuro: {
+    id: 23,
+    name: "Kuro",
+    tag: "🐾 Curious",
+    breed: "Domestic Shorthair (Black)",
+    age: "1 year",
+    gender: "Male",
+    location: "Eastville",
+    vaccinated: true,
+    health: "Neutered, vaccinated, microchipped, and FIV/FeLV negative.",
+    temperament: ["Curious", "Cozy", "Observer"],
+    background: "Kuro was rescued during a heavy rainstorm while hiding in a tight wall gap. Now safely indoors, he loves squeezing into snug boxes and bowls.",
+    specialNeeds: "None — Prefers indoor living with cozy nesting spots."
+  },
+  peanut_cat: {
+    id: 24,
+    name: "Peanut",
+    tag: "🐾 Sweet",
+    breed: "Persian Mix",
+    age: "2 months",
+    gender: "Female",
+    location: "Westside",
+    vaccinated: true,
+    health: "First kitten shots completed, clear eyes and nostrils, vet-checked healthy.",
+    temperament: ["Sweet", "Quiet", "Gentle"],
+    background: "Peanut was surrendered to PawPal from an accidental litter her owner couldn't manage. She is tiny, gentle, and loves quiet snuggles.",
+    specialNeeds: "Light daily coat combing to prevent fur matting."
+  },
+  oliver: {
+    id: 25,
+    name: "Oliver",
+    tag: "🐾 Chill",
+    breed: "Domestic Shorthair (Tabby)",
+    age: "2 years",
+    gender: "Male",
+    location: "Downtown",
+    vaccinated: true,
+    health: "Neutered, fully vaccinated, microchipped, and in great overall health.",
+    temperament: ["Chill", "Friendly", "Sun-seeker"],
+    background: "Oliver was a beloved community cat fed by local shopkeepers before coming to the shelter. He loves sunbathing and greets everyone with a warm squinting smile.",
+    specialNeeds: "None — A sunny window spot in his new home is highly recommended!"
+  }
+};
+
+  const params = new URLSearchParams(window.location.search);
+  const petKey = (params.get('pet') || 'biskuit').toLowerCase();
+  const pet = pets[petKey];
+
+  const petContent = document.getElementById('petContent');
+  const notFound = document.getElementById('notFound');
+
+  if (pet) {
+    document.title = pet.name + " — PawPal";
+    document.getElementById('petPhoto').alt = "Foto " + pet.name + ", " + pet.breed;
+    document.getElementById('petTag').textContent = pet.tag;
+    document.getElementById('petName').textContent = pet.name;
+    document.getElementById('petBreedLine').textContent = pet.breed + " · " + pet.age + " · " + pet.gender;
+    document.getElementById('statAge').textContent = pet.age;
+    document.getElementById('statGender').textContent = pet.gender;
+    document.getElementById('statLocation').textContent = pet.location;
+    document.getElementById('favBtn').setAttribute('aria-label', 'Simpan ' + pet.name + ' ke favorit');
+
+    const healthBadge = document.getElementById('healthBadge');
+    if (pet.vaccinated) {
+      healthBadge.textContent = "✔ Fully vaccinated";
+    } else {
+      healthBadge.textContent = "⏳ Vaccination in progress";
+      healthBadge.style.background = "var(--primary-soft)";
+      healthBadge.style.color = "#92650A";
+    }
+    document.getElementById('healthText').textContent = pet.health;
+
+    const tagsWrap = document.getElementById('temperamentTags');
+    tagsWrap.innerHTML = pet.temperament.map(t => `<span>${t}</span>`).join('');
+
+    document.getElementById('backgroundText').textContent = pet.background;
+
+    const specialCard = document.getElementById('specialNeedsCard');
+    const noSpecialNeeds = pet.specialNeeds.trim().toLowerCase().startsWith('none');
+    specialCard.classList.add(noSpecialNeeds ? 'none' : 'has', 'special-needs-card');
+    document.getElementById('specialNeedsText').textContent = pet.specialNeeds;
+
+    petContent.style.display = 'block';
+  } else {
+    notFound.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
